@@ -885,19 +885,39 @@ if (/Android|iPhone|iPod/i.test(navigator.userAgent)) {
 
 
 
-let isPaused = false;
+let loopId = null;
+
+function gameLoop() {
+  // your game logic here...
+  loopId = requestAnimationFrame(gameLoop);
+}
+
+function startGame() {
+  if (loopId === null) {
+    gameLoop();
+  }
+}
+
+function pause() {
+  if (loopId !== null) {
+    cancelAnimationFrame(loopId);
+    loopId = null;
+    console.log("Game paused");
+  }
+}
+
+function resume() {
+  if (loopId === null) {
+    gameLoop();
+    console.log("Game resumed");
+  }
+}
 
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible") {
-    if (!isPaused) {
-      pause();
-      isPaused = true;
-    }
-  } else {
-    if (isPaused) {
-      resume();
-      isPaused = false;
-    }
+  if (document.visibilityState === "hidden") {
+    pause();
+  } else if (document.visibilityState === "visible") {
+    resume();
   }
 });
 
