@@ -885,13 +885,22 @@ if (/Android|iPhone|iPod/i.test(navigator.userAgent)) {
 
 
 
+let isPaused = false;
+
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") {
-    pause();
+    if (!isPaused) {
+      pause();
+      isPaused = true;
+    }
   } else {
-    resume();
+    if (isPaused) {
+      resume();
+      isPaused = false;
+    }
   }
 });
+
 
 
 
