@@ -883,7 +883,17 @@ if (/Android|iPhone|iPod/i.test(navigator.userAgent)) {
   outputContainerElement.hidden = true;
 }
 
+function isMultiplayer() {
+  return false; // placeholder, not important
+}
 
+document.addEventListener("visibilitychange", (event) => {
+  if (document.visibilityState !== "visible") {
+    pause();
+  } else if (isMultiplayer()) {
+    resume();
+  }
+});
 
 let loopId = null;
 
